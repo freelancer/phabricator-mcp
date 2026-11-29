@@ -99,6 +99,8 @@ export const TOOL_METHODS: Record<string, string[]> = {
   phabricator_conpherence_send: ['conpherence.edit'],
 
   phabricator_audit_query: ['audit.query'],
+
+  phabricator_edge_search: ['edge.search'],
 };
 
 export function isToolAvailable(name: string, methods: ReadonlySet<string>): boolean {
