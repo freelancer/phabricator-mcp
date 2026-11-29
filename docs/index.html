@@ -64,7 +64,7 @@
         "name": "What Phabricator features does phabricator-mcp support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "phabricator-mcp provides tools covering: Maniphest (task search, create, edit, due dates, comment, custom fields, status/priority discovery), Differential (revision search, edit, accept/reject, accept or reject for chosen reviewers only, inline comments with ranges, suggested edits and replies, diff search, changeset search, raw diffs), Diffusion (repository and commit search, file browsing, file content, code search), Projects (search, create/edit, workboard columns), Phriction (wiki search, edit, comment), Pastes (search, create, edit), Phame (blog search, create, edit), Harbormaster (build/CI status, build logs, build commands), Owners (code ownership search), Transactions (comment and history search), Files (upload, search, info), Conpherence (create, edit, read, send), and PHID utilities."
+          "text": "phabricator-mcp provides tools covering: Maniphest (task search, create, edit, due dates, comment, custom fields, status/priority discovery), Differential (revision search, edit, accept/reject, accept or reject for chosen reviewers only, inline comments with ranges, suggested edits and replies, diff search, changeset search, raw diffs), Diffusion (repository and commit search, file browsing, file content, code search), Projects (search, create/edit, workboard columns), Phriction (wiki search, edit, comment), Pastes (search, create, edit), Phame (blog search, create, edit), Harbormaster (build/CI status, build logs, build commands), Owners (code ownership search), Transactions (comment and history search), Files (upload, search, info), Conpherence (create, edit, read, send), edge relationships, and PHID utilities."
         }
       }
     ]
@@ -467,8 +467,8 @@ You have 3 open revisions:<br>
         <div class="tool-group">
           <h4>Phriction &amp; Pastes</h4>
           <ul>
-            <li><code>document_search</code> &middot; <code>document_create</code></li>
-            <li><code>document_edit</code> &middot; <code>document_add_comment</code></li>
+            <li><code>document_search</code> &middot; <code>document_info</code> &middot; <code>document_create</code></li>
+            <li><code>document_edit</code> &middot; <code>document_add_comment</code> &middot; <code>remarkup_process</code></li>
             <li><code>paste_search</code> &middot; <code>paste_create</code> &middot; <code>paste_edit</code></li>
           </ul>
         </div>
@@ -539,6 +539,12 @@ You have 3 open revisions:<br>
           </ul>
         </div>
         <div class="tool-group">
+          <h4>edge</h4>
+          <ul>
+            <li><code>edge_search</code></li>
+          </ul>
+        </div>
+        <div class="tool-group">
           <h4>Server</h4>
           <ul>
             <li><code>version</code></li>
@@ -603,6 +609,8 @@ PHABRICATOR_API_TOKEN=api-xxxxx</code></pre>
       "mcp__phabricator__phabricator_column_search",
       "mcp__phabricator__phabricator_paste_search",
       "mcp__phabricator__phabricator_document_search",
+      "mcp__phabricator__phabricator_document_info",
+      "mcp__phabricator__phabricator_remarkup_process",
       "mcp__phabricator__phabricator_blog_search",
       "mcp__phabricator__phabricator_blog_post_search",
       "mcp__phabricator__phabricator_file_search",
@@ -620,7 +628,8 @@ PHABRICATOR_API_TOKEN=api-xxxxx</code></pre>
       "mcp__phabricator__phabricator_phid_lookup",
       "mcp__phabricator__phabricator_phid_query",
       "mcp__phabricator__phabricator_transaction_search",
-      "mcp__phabricator__phabricator_version"
+      "mcp__phabricator__phabricator_version",
+      "mcp__phabricator__phabricator_edge_search"
     ]
   }
 }</code></pre>
