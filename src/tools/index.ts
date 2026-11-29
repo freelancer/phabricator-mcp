@@ -20,6 +20,7 @@ import { registerHeraldTools } from './herald.js';
 import { registerFeedTools } from './feed.js';
 import { registerConpherenceTools } from './conpherence.js';
 import { registerAuditTools } from './audit.js';
+import { registerEdgeTools } from './edge.js';
 import { READ_ONLY } from './annotations.js';
 import { recordTools } from './availability.js';
 
@@ -61,5 +62,6 @@ export function registerAllTools(server: McpServer, client: ConduitClient): Map<
   registerFeedTools(tools, client);
   registerConpherenceTools(tools, client);
   registerAuditTools(tools, client);
+  registerEdgeTools(tools, client);
   return registered;
 }

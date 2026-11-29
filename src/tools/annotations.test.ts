@@ -19,7 +19,7 @@ async function listTools() {
 }
 
 const WRITE_NAME = /_(create|edit|delete|comment|send|publish|upload|command|done)$/;
-const READ_NAME = /_(search|query|read|lookup|info|raw|paths|browse|content|history|whoami|version)$/;
+const READ_NAME = /_(search|query|read|lookup|info|raw|paths|browse|content|history|whoami|version|process)$/;
 
 describe('tool annotations', () => {
   it('say whether every tool reads or writes, and whether writes are destructive', async () => {

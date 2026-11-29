@@ -41,6 +41,20 @@ export function registerPhrictionTools(server: McpServer, client: ConduitClient)
     },
   );
 
+  // Conduit exposes document lookup via the legacy phriction.info endpoint.
+  server.tool(
+    'phabricator_document_info',
+    'Get metadata and content for a Phriction wiki document',
+    {
+      slug: z.string().describe('Document slug/path (e.g., "projects/myproject/")'),
+    },
+    READ_ONLY,
+    async (params) => {
+      const result = await client.call('phriction.info', params);
+      return jsonResult(result);
+    },
+  );
+
   // Create wiki document
   server.tool(
     'phabricator_document_create',
@@ -89,6 +103,20 @@ export function registerPhrictionTools(server: McpServer, client: ConduitClient)
         objectIdentifier: params.objectIdentifier,
         transactions: [{ type: 'comment', value: params.comment }],
       });
+      return jsonResult(result);
+    },
+  );
+
+  server.tool(
+    'phabricator_remarkup_process',
+    'Process Remarkup content through Phabricator and return rendered HTML',
+    {
+      context: z.enum(['phriction', 'maniphest', 'differential', 'phame', 'feed', 'diffusion']).describe('Phabricator rendering context'),
+      contents: jsonCoerce(z.array(z.string())).describe('One or more Remarkup strings to process'),
+    },
+    READ_ONLY,
+    async (params) => {
+      const result = await client.call('remarkup.process', params);
       return jsonResult(result);
     },
   );

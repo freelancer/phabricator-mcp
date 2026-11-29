@@ -60,9 +60,11 @@ export const TOOL_METHODS: Record<string, string[]> = {
   phabricator_paste_edit: ['paste.edit'],
 
   phabricator_document_search: ['phriction.document.search'],
+  phabricator_document_info: ['phriction.info'],
   phabricator_document_create: ['phriction.create'],
   phabricator_document_edit: ['phriction.edit'],
   phabricator_document_add_comment: ['phriction.document.edit'],
+  phabricator_remarkup_process: ['remarkup.process'],
 
   phabricator_herald_transcript_search: ['herald.transcript.search'],
 
@@ -99,6 +101,8 @@ export const TOOL_METHODS: Record<string, string[]> = {
   phabricator_conpherence_send: ['conpherence.edit'],
 
   phabricator_audit_query: ['audit.query'],
+
+  phabricator_edge_search: ['edge.search'],
 };
 
 export function isToolAvailable(name: string, methods: ReadonlySet<string>): boolean {
